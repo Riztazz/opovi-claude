@@ -1,0 +1,14 @@
+{
+  "name": "opovi",
+  "description": "The Opowi plugin for Claude Code: serve the open AI issues in an Opowi world.",
+  "owner": {
+    "name": "Opowi"
+  },
+  "plugins": [
+    {
+      "name": "opovi",
+      "source": "./",
+      "description": "Serve your open AI issues in your Opowi world, with the world's own skills."
+    }
+  ]
+}

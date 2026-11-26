@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "opovi": {
+      "type": "http",
+      "url": "${user_config.server_url}/api/plugins/ai-handoff/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.token}"
+      }
+    }
+  }
+}

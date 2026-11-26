@@ -1,0 +1,29 @@
+{
+  "name": "opovi",
+  "displayName": "Opowi",
+  "version": "0.3.0",
+  "description": "Serve your open AI issues in your Opowi world, with the world's own skills: /opovi:fetch-list, /opovi:fetch-single and /opovi:fetch-all.",
+  "author": {
+    "name": "Opowi"
+  },
+  "keywords": [
+    "opowi",
+    "world-building",
+    "mcp"
+  ],
+  "userConfig": {
+    "server_url": {
+      "type": "string",
+      "title": "Opowi address",
+      "description": "The address of your Opowi install, such as https://opowi.example.com, with no trailing slash.",
+      "required": true
+    },
+    "token": {
+      "type": "string",
+      "title": "Agent token",
+      "description": "An agent token made in Opowi, under Settings, You, Agent connection. Kept in your system's secure credential store.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}
