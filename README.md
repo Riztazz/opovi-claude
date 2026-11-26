@@ -11,7 +11,7 @@ Opowi server.
 In Claude Code:
 
 ```
-/plugin marketplace add <owner>/opovi-claude-code
+/plugin marketplace add Riztazz/opovi-claude
 /plugin install opovi@opovi
 ```
 
