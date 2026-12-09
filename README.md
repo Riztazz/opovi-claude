@@ -120,8 +120,8 @@ read-only file tools, which need no grant.
 
 ## What it may do
 
-- It calls four Opovi tools, all on the Opovi server: `list_issues`, `claim`, `read_project`, `submit_proposal`. The
-  commands allow these four and no other.
+- It calls six Opovi tools, all on the Opovi server: `list_issues`, `claim`, `read_project`, `read_map_format`,
+  `read_map`, `submit_proposal`. The commands allow these six and no other.
 - It holds no hook and no script, and it never asks Claude Code for file-writing or shell tools.
 - It reads only the issues of the token's own person, and changes nothing until that person accepts a proposal.
 
