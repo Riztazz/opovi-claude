@@ -69,8 +69,8 @@ and shows no value of the token. In the desktop app, change a setting on the plu
 
 ### Then
 
-In Opovi, open the world's Agent connection panel and save the world's harness for Claude Code into a folder of its
-own. Open Claude Code in that folder and type a command.
+Open Claude Code in any folder and type a command. No folder is saved from Opovi: the world's role and skills are read
+from the server with `read_harness`, and a world's skills no longer register as native skills in a folder.
 
 To update: `claude plugin marketplace update opovi`, then `claude plugin update opovi@opovi`, then start Claude Code
 again. An Opovi server that needs a newer plugin says so on the first claim (`ai-handoff.kit-outdated`).
@@ -92,12 +92,12 @@ again. An Opovi server that needs a newer plugin says so on the first claim (`ai
 
 | Command | What Claude does |
 |---|---|
-| `/opovi:fetch-list` | Shows this world's open issues, numbered oldest first. Serves none. |
+| `/opovi:fetch-list [world]` | Shows your open issues of every world, or of the one world named, numbered oldest first. Serves none. |
 | `/opovi:fetch-single <id or number>` | Serves one issue, by id or by its number in the list. With none, the oldest open one. |
-| `/opovi:fetch-all` | Serves every open issue, oldest first, one proposal each, then ends the turn. |
+| `/opovi:fetch-all [world]` | Serves every open issue of every world, or of the one world named, oldest first, one proposal each, then ends the turn. |
 
-Each proposal waits in Opovi until you accept it. A folder with no `opovi.json` gets the steps to save one, and a
-folder whose harness is older than the world's gets the panel's address, with nothing claimed.
+Each proposal waits in Opovi until you accept it. An Opovi server older than the plugin answers
+`ai-handoff.harness-stale`, and the command tells you to update the server, with nothing claimed.
 
 ## Layout
 
@@ -115,13 +115,12 @@ KIT_VERSION                       the kit version these commands came from, sent
 
 Each command's frontmatter pre-allows only the Opovi tools it calls (`mcp__plugin_opovi_opovi__<tool>`), takes
 Bash, PowerShell, Write, Edit, NotebookEdit, WebFetch and WebSearch out of Claude's tools for that turn, and sets
-`disable-model-invocation`, so Claude never runs a fetch on its own. Reading the world folder uses Claude Code's
-read-only file tools, which need no grant.
+`disable-model-invocation`, so Claude never runs a fetch on its own. The commands read no file on your PC.
 
 ## What it may do
 
-- It calls six Opovi tools, all on the Opovi server: `list_issues`, `claim`, `read_project`, `read_map_format`,
-  `read_map`, `submit_proposal`. The commands allow these six and no other.
+- It calls seven Opovi tools, all on the Opovi server: `list_issues`, `claim`, `read_project`, `read_harness`,
+  `read_map_format`, `read_map`, `submit_proposal`. The commands allow these seven and no other.
 - It holds no hook and no script, and it never asks Claude Code for file-writing or shell tools.
 - It reads only the issues of the token's own person, and changes nothing until that person accepts a proposal.
 
