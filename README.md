@@ -119,8 +119,9 @@ Bash, PowerShell, Write, Edit, NotebookEdit, WebFetch and WebSearch out of Claud
 
 ## What it may do
 
-- It calls eight Opovi tools, all on the Opovi server: `list_issues`, `claim`, `read_project`, `read_harness`,
-  `read_map_format`, `read_map`, `read_pictures`, `submit_proposal`. The commands allow these eight and no other.
+- It calls ten Opovi tools, all on the Opovi server: `list_issues`, `claim`, `read_project`, `read_harness`,
+  `read_map_format`, `read_map`, `read_pictures`, `submit_proposal`, `end_round`, `stop`. The commands allow these ten
+  and no other.
 - It holds no hook and no script, and it never asks Claude Code for file-writing or shell tools.
 - It reads only the issues of the token's own person, and changes nothing until that person accepts a proposal.
 
